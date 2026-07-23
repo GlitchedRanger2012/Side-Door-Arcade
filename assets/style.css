@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root{
+  --bg: #0d0a1a;
+  --surface: #171227;
+  --surface-2: #211a38;
+  --line: #352a54;
+  --cyan: #5cffe0;
+  --pink: #ff4fa0;
+  --yellow: #ffd84c;
+  --text: #ede7fb;
+  --muted: #9186b3;
+  --radius: 10px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%, #241a3f 0%, transparent 45%),
+    radial-gradient(circle at 85% 10%, #1a2a3f 0%, transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk', sans-serif;
+  min-height:100vh;
+}
+
+a{color:inherit;text-decoration:none;}
+
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-size:.72rem;
+  color:var(--cyan);
+}
+
+.pixel{
+  font-family:'Press Start 2P', monospace;
+  line-height:1.5;
+}
+
+/* Scanline overlay for CRT feel */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.035) 0px,
+    rgba(255,255,255,0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index:999;
+  mix-blend-mode:overlay;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.6rem clamp(1.2rem, 5vw, 3.5rem);
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  font-size:1rem;
+  letter-spacing:.05em;
+}
+.logo span{color:var(--pink);}
+
+.boss-key{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  color:var(--yellow);
+  padding:.65rem 1rem;
+  border-radius:6px;
+  cursor:pointer;
+  transition:border-color .15s ease, transform .1s ease;
+}
+.boss-key:hover{border-color:var(--yellow);}
+.boss-key:active{transform:scale(.97);}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:clamp(2.5rem,7vw,5rem) clamp(1.2rem,5vw,3.5rem) 2rem;
+  text-align:center;
+}
+
+.marquee{
+  font-size:clamp(1.4rem, 4.4vw, 2.6rem);
+  margin:1.2rem 0 .8rem;
+  color:var(--text);
+  text-shadow:0 0 6px rgba(92,255,224,0.35), 0 0 22px rgba(255,79,160,0.18);
+  animation:flicker 6s infinite;
+}
+
+@keyframes flicker{
+  0%, 96%, 100%{opacity:1;}
+  97%{opacity:.86;}
+  98%{opacity:1;}
+  99%{opacity:.9;}
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:46ch;
+  margin:0 auto;
+  font-size:1rem;
+}
+
+.hero .tag-row{
+  display:flex;
+  gap:.6rem;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:1.6rem;
+}
+
+.tag{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.7rem;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  padding:.35rem .7rem;
+  border-radius:20px;
+}
+
+/* ---------- Grid ---------- */
+.arcade-floor{
+  padding:1.5rem clamp(1.2rem,5vw,3.5rem) 4rem;
+}
+
+.floor-heading{
+  display:flex;
+  align-items:baseline;
+  gap:.8rem;
+  margin-bottom:1.6rem;
+  color:var(--muted);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.75rem;
+}
+.floor-heading::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:1.1rem;
+}
+
+.cabinet{
+  position:relative;
+  background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.3rem 1.2rem 1.1rem;
+  display:flex;
+  flex-direction:column;
+  gap:.9rem;
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.cabinet:hover{
+  transform:translateY(-4px);
+  border-color:var(--cyan);
+  box-shadow:0 10px 30px -12px rgba(92,255,224,0.25);
+}
+
+.cab-number{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.68rem;
+  color:var(--pink);
+}
+
+.cab-title{
+  font-family:'Press Start 2P', monospace;
+  font-size:.82rem;
+  line-height:1.6;
+  color:var(--text);
+}
+
+.cab-desc{
+  color:var(--muted);
+  font-size:.86rem;
+  line-height:1.5;
+  flex:1;
+}
+
+.cab-genre{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.66rem;
+  color:var(--cyan);
+  letter-spacing:.06em;
+}
+
+.play-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  margin-top:.3rem;
+  padding:.7rem 1rem;
+  background:var(--pink);
+  color:#1a0a14;
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  border-radius:6px;
+  transition:background .15s ease, transform .1s ease;
+}
+.play-btn:hover{background:var(--yellow);}
+.play-btn:active{transform:scale(.97);}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  padding:1.6rem clamp(1.2rem,5vw,3.5rem) 2.4rem;
+  color:var(--muted);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.72rem;
+  text-align:center;
+  border-top:1px solid var(--line);
+}
+
+/* ---------- Boss key disguise overlay ---------- */
+.disguise{
+  position:fixed;
+  inset:0;
+  background:#f7f8fa;
+  color:#202124;
+  font-family:'Space Grotesk', Arial, sans-serif;
+  z-index:1200;
+  display:none;
+  padding:0;
+  overflow:auto;
+}
+.disguise.active{display:block;}
+
+.disguise-bar{
+  background:#fff;
+  border-bottom:1px solid #e2e4e7;
+  padding:.8rem 1.4rem;
+  font-size:.85rem;
+  color:#3c4043;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.disguise-bar b{color:#188038;}
+
+.disguise-sheet{
+  padding:1.4rem clamp(1rem,4vw,3rem);
+}
+
+.disguise-sheet table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.82rem;
+}
+.disguise-sheet th, .disguise-sheet td{
+  border:1px solid #e2e4e7;
+  padding:.55rem .7rem;
+  text-align:left;
+}
+.disguise-sheet th{background:#f1f3f4;font-weight:600;}
+
+.disguise-hint{
+  position:fixed;
+  bottom:1rem;
+  right:1rem;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.68rem;
+  color:#9aa0a6;
+}
+
+/* ---------- Game page ---------- */
+.game-shell{
+  padding:2.2rem clamp(1.2rem,5vw,3.5rem) 4rem;
+  max-width:960px;
+  margin:0 auto;
+}
+
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.75rem;
+  color:var(--cyan);
+  margin-bottom:1.6rem;
+}
+.back-link:hover{color:var(--yellow);}
+
+.game-title{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(1.1rem,3vw,1.6rem);
+  margin-bottom:.6rem;
+}
+
+.game-meta{
+  color:var(--muted);
+  margin-bottom:1.8rem;
+}
+
+.game-stage{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  overflow:hidden;
+}
+
+.game-stage canvas{
+  display:block;
+  width:100%;
+  max-width:640px;
+  height:auto;
+  background:#0a0716;
+  border-radius:6px;
+  touch-action:none;
+}
+
+.hud-row{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.75rem;
+  color:var(--muted);
+  max-width:640px;
+  margin:0 auto .7rem;
+}
+.hud-row span b{color:var(--cyan);font-weight:600;}
+
+.controls-hint{
+  color:var(--muted);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.72rem;
+  text-align:center;
+  max-width:640px;
+  margin:.9rem auto 0;
+}
+
+/* Win/lose overlay on top of the canvas */
+.game-overlay{
+  position:absolute;
+  inset:14px;
+  border-radius:6px;
+  background:rgba(13,10,26,0.88);
+  backdrop-filter:blur(2px);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.9rem;
+  text-align:center;
+  padding:1.5rem;
+  z-index:5;
+}
+.game-overlay.show{display:flex;}
+
+.overlay-title{
+  font-size:1rem;
+  color:var(--text);
+}
+.overlay-sub{
+  color:var(--muted);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.8rem;
+}
+.overlay-btn{
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:.05em;
+  background:var(--cyan);
+  color:#052e28;
+  border:none;
+  padding:.7rem 1.2rem;
+  border-radius:6px;
+  cursor:pointer;
+}
+.overlay-btn:hover{background:var(--yellow);}
+
+@media (prefers-reduced-motion: reduce){
+  .marquee{animation:none;}
+  .cabinet, .play-btn, .boss-key{transition:none;}
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Hop Rush — Side Door Arcade</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo pixel" href="../index.html"><span>&gt;</span> SIDE DOOR ARCADE</a>
+  <button class="boss-key" data-boss-key type="button">📊 Boss Key</button>
+</header>
+
+<div class="game-shell">
+  <a class="back-link" href="../index.html">&larr; back to library</a>
+  <h1 class="game-title pixel">Rocket Hop Rush</h1>
+  <p class="game-meta">MOMENTUM OBBY &nbsp;·&nbsp; Cabinet #09</p>
+
+  <div class="game-stage" id="stage">
+    <canvas id="c" width="640" height="420"></canvas>
+  </div>
+  <p class="controls-hint">Hold Space to charge a jump, release to launch. Bigger charge clears bigger gaps.</p>
+</div>
+
+<script src="../assets/engine.js"></script>
+<script src="../assets/games/rocket-hop-rush.js"></script>
+<script src="../assets/boss-key.js"></script>
+</body>
+</html>

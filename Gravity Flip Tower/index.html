@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravity Flip Tower — Side Door Arcade</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo pixel" href="../index.html"><span>&gt;</span> SIDE DOOR ARCADE</a>
+  <button class="boss-key" data-boss-key type="button">📊 Boss Key</button>
+</header>
+
+<div class="game-shell">
+  <a class="back-link" href="../index.html">&larr; back to library</a>
+  <h1 class="game-title pixel">Gravity Flip Tower</h1>
+  <p class="game-meta">PHYSICS OBBY &nbsp;·&nbsp; Cabinet #04</p>
+
+  <div class="game-stage" id="stage">
+    <canvas id="c" width="640" height="420"></canvas>
+  </div>
+  <p class="controls-hint">Space / Up / W flips gravity. Flip through the gaps to reach the far side.</p>
+</div>
+
+<script src="../assets/engine.js"></script>
+<script src="../assets/games/gravity-flip-tower.js"></script>
+<script src="../assets/boss-key.js"></script>
+</body>
+</html>
